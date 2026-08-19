@@ -254,7 +254,7 @@ ssp_autochenkin() {
 				transfer_used_text=$(echo ${transfer_used} | awk '{ byte =$1 /1024/1024**2 ; print byte " GB" }')
 				# 转换上次签到时间
 				if [ ${IS_MACOS} -eq 0 ]; then
-					last_check_in_time_text=$(date -d "1970-01-01 UTC ${last_check_in_time} seconds" "+%F %T")
+					last_check_in_time_text=$(date -d "@${last_check_in_time:-0}" "+%F %T")
 				else
 					last_check_in_time_text=$(date -r ${last_check_in_time} '+%Y-%m-%d %H:%M:%S')
 				fi
